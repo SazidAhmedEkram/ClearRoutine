@@ -1,4 +1,6 @@
 using ClearRoutine.DAL.Data;
+using ClearRoutine.DAL.Interfaces;
+using ClearRoutine.DAL.Repositories;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
 
@@ -15,7 +17,11 @@ public static class DependencyInjection
 
         services.AddDbContext<AppDbContext>(options =>
             options.UseMySql(connectionString, serverVersion));
-
+        
+        
+        // Register 
+        services.AddScoped<IUserRepository, UserRepository>();
+        
         return services;
     }
 }

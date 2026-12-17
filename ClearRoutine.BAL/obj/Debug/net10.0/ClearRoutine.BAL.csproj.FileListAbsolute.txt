@@ -13,3 +13,4 @@
 /Users/sazid/Documents/Academic/10th Semester/Dot net/Projects/Clear Routine/ClearRoutine/ClearRoutine.BAL/bin/Debug/net10.0/ClearRoutine.DAL.pdb
 /Users/sazid/Documents/Academic/10th Semester/Dot net/Projects/Clear Routine/ClearRoutine/ClearRoutine.BAL/obj/Debug/net10.0/ClearRoutine.BAL.csproj.AssemblyReference.cache
 /Users/sazid/Documents/Academic/10th Semester/Dot net/Projects/Clear Routine/ClearRoutine/ClearRoutine.BAL/obj/Debug/net10.0/ClearRou.A4CDBF43.Up2Date
+/Users/sazid/Documents/Academic/10th Semester/Dot net/Projects/Clear Routine/ClearRoutine/ClearRoutine.BAL/obj/Debug/net10.0/ClearRoutine.BAL.sourcelink.json

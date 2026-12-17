@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("ClearRoutine.DAL")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+afe5e4f04fafdacbd642d5208165ed65313d50bf")]
 [assembly: System.Reflection.AssemblyProductAttribute("ClearRoutine.DAL")]
 [assembly: System.Reflection.AssemblyTitleAttribute("ClearRoutine.DAL")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

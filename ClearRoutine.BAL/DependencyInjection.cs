@@ -1,3 +1,6 @@
+using ClearRoutine.BAL.Interfaces;
+using ClearRoutine.BAL.Mapping;
+using ClearRoutine.BAL.Services;
 using Microsoft.Extensions.DependencyInjection;
 
 namespace ClearRoutine.BAL;
@@ -7,7 +10,14 @@ public static class DependencyInjection
     public static IServiceCollection AddBusinessLogic(
         this IServiceCollection services)
     {
-        // Register business logic services here later.
+         // Register AutoMapper.
+        services.AddAutoMapper(cfg => { }, typeof(UserMappingProfile));
+
+        // Register business services.
+        services.AddScoped<IAuthService, AuthService>();
+        
+        // JWT
+        services.AddScoped<IJwtTokenService, JwtTokenService>();
 
         return services;
     }

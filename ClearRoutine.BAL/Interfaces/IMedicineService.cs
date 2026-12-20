@@ -4,6 +4,9 @@ namespace ClearRoutine.BAL.Interfaces;
 
 public interface IMedicineService
 {
+    Task<bool> IsDuplicateAsync(
+        MedicineRequestDto request, Guid userId, Guid? excludeId = null);
+
     Task<MedicineResponseDto> CreateAsync(MedicineRequestDto request, Guid userId);
 
     Task<List<MedicineResponseDto>> GetAllAsync(Guid userId);

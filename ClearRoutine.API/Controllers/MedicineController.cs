@@ -34,6 +34,11 @@ public class MedicineController : ControllerBase
     {
         Guid userId = GetUserId();
 
+        if (await _medicineService.IsDuplicateAsync(request, userId))
+        {
+            return Conflict("This medicine already exists.");
+        }
+
         var response = await _medicineService.CreateAsync(
             request, userId);
 
@@ -74,6 +79,18 @@ public class MedicineController : ControllerBase
         Guid id, MedicineRequestDto request)
     {
         Guid userId = GetUserId();
+
+        var existingMedicine = await _medicineService.GetByIdAsync(id, userId);
+
+        if (existingMedicine == null)
+        {
+            return NotFound("Medicine not found.");
+        }
+
+        if (await _medicineService.IsDuplicateAsync(request, userId, id))
+        {
+            return Conflict("This medicine already exists.");
+        }
 
         var response = await _medicineService.UpdateAsync(
             id, request, userId);

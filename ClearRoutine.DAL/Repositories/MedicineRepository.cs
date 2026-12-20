@@ -40,6 +40,17 @@ public class MedicineRepository : IMedicineRepository
             .FirstOrDefaultAsync(m => m.Id == id && m.UserId == userId);
     }
 
+    public async Task<bool> ExistsAsync(
+        Guid userId, string name, string type, string strength, Guid? excludeId = null)
+    {
+        return await _context.Medicines.AnyAsync(m =>
+            m.UserId == userId &&
+            (excludeId == null || m.Id != excludeId) &&
+            m.MedicineName.Trim() == name &&
+            m.MedicineType.Trim() == type &&
+            m.Strength.Trim() == strength);
+    }
+
     // Update medicine
     public async Task<Medicine?> UpdateAsync(Medicine medicine)
     {
@@ -80,5 +91,6 @@ public class MedicineRepository : IMedicineRepository
 
         return true;
     }
+
 }
 

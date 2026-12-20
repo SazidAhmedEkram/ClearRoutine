@@ -12,4 +12,6 @@ public class AppDbContext :DbContext
     public DbSet<ApplicationUser> Users { get; set; }
 
     public DbSet<Medicine> Medicines { get; set; }
+
+    public DbSet<Treatment> Treatments { get; set; }
 }

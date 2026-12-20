@@ -33,10 +33,12 @@ namespace ClearRoutine.DAL.Migrations
 
                     b.Property<string>("Email")
                         .IsRequired()
+                        .HasMaxLength(255)
                         .HasColumnType("varchar(255)");
 
                     b.Property<string>("FullName")
                         .IsRequired()
+                        .HasMaxLength(100)
                         .HasColumnType("longtext");
 
                     b.Property<string>("PasswordHash")
@@ -53,6 +55,7 @@ namespace ClearRoutine.DAL.Migrations
 
                     b.ToTable("ApplicationUser");
                 });
+
             modelBuilder.Entity("ClearRoutine.DAL.Entities.Medicine", b =>
                 {
                     b.Property<Guid>("Id")
@@ -63,21 +66,26 @@ namespace ClearRoutine.DAL.Migrations
                         .HasColumnType("datetime(6)");
 
                     b.Property<string>("Description")
+                        .HasMaxLength(2000)
                         .HasColumnType("varchar(2000)");
 
                     b.Property<string>("Instructions")
+                        .HasMaxLength(2000)
                         .HasColumnType("varchar(2000)");
 
                     b.Property<string>("MedicineName")
                         .IsRequired()
+                        .HasMaxLength(200)
                         .HasColumnType("varchar(200)");
 
                     b.Property<string>("MedicineType")
                         .IsRequired()
+                        .HasMaxLength(50)
                         .HasColumnType("varchar(50)");
 
                     b.Property<string>("Strength")
                         .IsRequired()
+                        .HasMaxLength(100)
                         .HasColumnType("varchar(100)");
 
                     b.Property<Guid>("UserId")
@@ -90,7 +98,53 @@ namespace ClearRoutine.DAL.Migrations
                     b.ToTable("Medicine");
                 });
 
+            modelBuilder.Entity("ClearRoutine.DAL.Entities.Treatment", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("char(36)");
+
+                    b.Property<string>("Description")
+                        .HasColumnType("longtext");
+
+                    b.Property<DateTime?>("EndDate")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("varchar(200)");
+
+                    b.Property<DateTime>("StartDate")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<string>("Status")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("varchar(50)");
+
+                    b.Property<Guid>("UserId")
+                        .HasColumnType("char(36)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("UserId");
+
+                    b.ToTable("Treatment");
+                });
+
             modelBuilder.Entity("ClearRoutine.DAL.Entities.Medicine", b =>
+                {
+                    b.HasOne("ClearRoutine.DAL.Entities.ApplicationUser", "User")
+                        .WithMany()
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("User");
+                });
+
+            modelBuilder.Entity("ClearRoutine.DAL.Entities.Treatment", b =>
                 {
                     b.HasOne("ClearRoutine.DAL.Entities.ApplicationUser", "User")
                         .WithMany()

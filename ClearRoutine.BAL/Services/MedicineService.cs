@@ -19,12 +19,21 @@ public class MedicineService : IMedicineService
         _mapper = mapper;
     }
 
+    public async Task<bool> IsDuplicateAsync(
+        MedicineRequestDto request, Guid userId, Guid? excludeId = null)
+    {
+        return await _medicineRepository.ExistsAsync(
+            userId, request.MedicineName.Trim(), request.MedicineType.Trim(),
+            request.Strength.Trim(), excludeId);
+    }
+
     // Create medicine
     public async Task<MedicineResponseDto> CreateAsync(
         MedicineRequestDto request,
         Guid userId)
     {
         var medicine = _mapper.Map<Medicine>(request);
+        Normalize(medicine);
 
         // Assign medicine ownership from authenticated user.
         medicine.UserId = userId;
@@ -69,6 +78,7 @@ public class MedicineService : IMedicineService
         }
 
         _mapper.Map(request, existingMedicine);
+        Normalize(existingMedicine);
 
         var updatedMedicine = await _medicineRepository.UpdateAsync(existingMedicine);
 
@@ -84,5 +94,12 @@ public class MedicineService : IMedicineService
     public async Task<bool> DeleteAsync(Guid id, Guid userId)
     {
         return await _medicineRepository.DeleteAsync(id, userId);
+    }
+
+    private static void Normalize(Medicine medicine)
+    {
+        medicine.MedicineName = medicine.MedicineName.Trim();
+        medicine.MedicineType = medicine.MedicineType.Trim();
+        medicine.Strength = medicine.Strength.Trim();
     }
 }

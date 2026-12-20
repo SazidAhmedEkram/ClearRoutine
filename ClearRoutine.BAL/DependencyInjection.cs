@@ -21,6 +21,8 @@ public static class DependencyInjection
         
         services.AddScoped<IMedicineService, MedicineService>();
 
+        services.AddScoped<ITreatmentService, TreatmentService>();
+
         return services;
     }
 }

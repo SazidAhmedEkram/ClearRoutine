@@ -22,6 +22,10 @@ public static class DependencyInjection
         // Register 
         services.AddScoped<IUserRepository, UserRepository>();
         
+        services.AddScoped<IMedicineRepository, MedicineRepository>();
+
+ 
+        
         return services;
     }
 }

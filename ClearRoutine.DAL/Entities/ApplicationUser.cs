@@ -14,6 +14,7 @@ public class ApplicationUser
     
     [Required(ErrorMessage = "Provide your Full name")]
     [StringLength(100)]
+    [Column(TypeName = "longtext")]
     public string FullName { get; set; } = string.Empty;
     
     [Required(ErrorMessage = "Provide your Email")]

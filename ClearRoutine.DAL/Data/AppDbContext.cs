@@ -14,4 +14,8 @@ public class AppDbContext :DbContext
     public DbSet<Medicine> Medicines { get; set; }
 
     public DbSet<Treatment> Treatments { get; set; }
+    
+    public DbSet<MedicineSchedule> MedicineSchedules { get; set; }
+
+    public DbSet<ScheduleTime> ScheduleTimes { get; set; }
 }

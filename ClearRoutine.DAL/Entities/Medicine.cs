@@ -33,4 +33,7 @@ public class Medicine
 
     [ForeignKey(nameof(UserId))]
     public ApplicationUser User { get; set; } = null!;
+    
+    public ICollection<MedicineSchedule> MedicineSchedules { get; set; }
+        = new List<MedicineSchedule>();
 }

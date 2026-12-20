@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("ClearRoutine.API")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+735dcf2f9fc4bd88f43748121ef05f1ffc529a52")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+8627f993b050afbc9be37bd1236a8a77c05f99da")]
 [assembly: System.Reflection.AssemblyProductAttribute("ClearRoutine.API")]
 [assembly: System.Reflection.AssemblyTitleAttribute("ClearRoutine.API")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

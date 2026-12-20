@@ -1,0 +1,468 @@
+{
+  "openapi": "3.0.0",
+  "info": {
+    "title": "ClearRoutine Testing",
+    "version": "1.0.0",
+    "description": ""
+  },
+  "servers": [
+    {
+      "url": "{{baseUrl}}"
+    }
+  ],
+  "paths": {
+    "/auth/register": {
+      "post": {
+        "summary": "Register",
+        "responses": {},
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "fullName": {
+                    "type": "string"
+                  },
+                  "email": {
+                    "type": "string",
+                    "format": "email"
+                  },
+                  "password": {
+                    "type": "string"
+                  }
+                }
+              },
+              "example": {
+                "fullName": "Test User",
+                "email": "test@example.com",
+                "password": "Test12345"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/auth/login": {
+      "post": {
+        "summary": "Login",
+        "responses": {},
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "email": {
+                    "type": "string",
+                    "format": "email"
+                  },
+                  "password": {
+                    "type": "string"
+                  }
+                }
+              },
+              "example": {
+                "email": "test@example.com",
+                "password": "Test12345"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/profile": {
+      "get": {
+        "summary": "Get Profile",
+        "responses": {},
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ]
+      }
+    },
+    "/Medicine": {
+      "post": {
+        "summary": "Create Medicine",
+        "responses": {},
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "medicineName": {
+                    "type": "string"
+                  },
+                  "medicineType": {
+                    "type": "string"
+                  },
+                  "strength": {
+                    "type": "string"
+                  },
+                  "description": {
+                    "type": "string"
+                  },
+                  "instructions": {
+                    "type": "string"
+                  }
+                }
+              },
+              "example": {
+                "medicineName": "Paracetamol",
+                "medicineType": "Tablet",
+                "strength": "500 mg",
+                "description": "Pain and fever relief",
+                "instructions": "Take only as directed by a healthcare professional."
+              }
+            }
+          }
+        }
+      },
+      "get": {
+        "summary": "Get Only medicine",
+        "responses": {},
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ]
+      }
+    },
+    "/Medicine/10a734fe-61f5-42c5-a39c-338ccd12d0f8": {
+      "get": {
+        "summary": "Get Medicine By Id",
+        "responses": {},
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ]
+      },
+      "put": {
+        "summary": "Update medicine",
+        "responses": {},
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "medicineName": {
+                    "type": "string"
+                  },
+                  "medicineType": {
+                    "type": "string"
+                  },
+                  "strength": {
+                    "type": "string"
+                  },
+                  "description": {
+                    "type": "string"
+                  },
+                  "instructions": {
+                    "type": "string"
+                  }
+                }
+              },
+              "example": {
+                "medicineName": "Nizoder Updated",
+                "medicineType": "Shampoo",
+                "strength": "2%",
+                "description": "Updated description",
+                "instructions": "Use twice a week"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/Medicine/3a570563-d76b-4baf-affb-0ec8c832dee3": {
+      "delete": {
+        "summary": "Delete Medicine",
+        "responses": {},
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ]
+      }
+    },
+    "/treatment": {
+      "post": {
+        "summary": "Create treatment",
+        "responses": {},
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "type": "string"
+                  },
+                  "description": {
+                    "type": "string"
+                  },
+                  "startDate": {
+                    "type": "string"
+                  },
+                  "endDate": {
+                    "type": "string"
+                  },
+                  "status": {
+                    "type": "string"
+                  }
+                }
+              },
+              "example": {
+                "name": "Physical Therapy",
+                "description": "Weekly rehabilitation sessions",
+                "startDate": "2026-12-21T09:00:00",
+                "endDate": "2027-03-21T09:00:00",
+                "status": "Active"
+              }
+            }
+          }
+        }
+      },
+      "get": {
+        "summary": "GetTreatment",
+        "responses": {},
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ]
+      }
+    },
+    "/treatment/9d140eab-489f-4aae-9bde-ac9930a0b4cf": {
+      "get": {
+        "summary": "Get TreatmentById",
+        "responses": {},
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ]
+      },
+      "put": {
+        "summary": "Update Treatment",
+        "responses": {},
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "type": "string"
+                  },
+                  "description": {
+                    "type": "string"
+                  },
+                  "startDate": {
+                    "type": "string"
+                  },
+                  "endDate": {
+                    "type": "string"
+                  },
+                  "status": {
+                    "type": "string"
+                  }
+                }
+              },
+              "example": {
+                "name": "Mental Therapy",
+                "description": "Weekly rehabilitation sessions",
+                "startDate": "2026-12-21T09:00:00",
+                "endDate": "2027-03-21T09:00:00",
+                "status": "Active"
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "summary": "Delete Treatment",
+        "responses": {},
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ]
+      }
+    },
+    "/MedicineSchedule": {
+      "post": {
+        "summary": "Create Medicine Schedule",
+        "responses": {},
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "medicineId": {
+                    "type": "string"
+                  },
+                  "startDate": {
+                    "type": "string"
+                  },
+                  "endDate": {
+                    "type": "string"
+                  },
+                  "scheduleTimes": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "doseTime": {
+                          "type": "string",
+                          "format": "time"
+                        },
+                        "label": {
+                          "type": "string"
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "example": {
+                "medicineId": "10a734fe-61f5-42c5-a39c-338ccd12d0f8",
+                "startDate": "2026-12-21T00:00:00",
+                "endDate": "2027-01-20T00:00:00",
+                "scheduleTimes": [
+                  {
+                    "doseTime": "08:00:00",
+                    "label": "Morning"
+                  },
+                  {
+                    "doseTime": "21:00:00",
+                    "label": "Night"
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/MedicineSchedule/": {
+      "get": {
+        "summary": "Get Medicine Schedule",
+        "responses": {},
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ]
+      }
+    },
+    "/MedicineSchedule/5f4e326a-7fc4-435d-9a26-e237b8ecde71": {
+      "put": {
+        "summary": "Update Medicine Schedule",
+        "responses": {},
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "startDate": {
+                    "type": "string"
+                  },
+                  "endDate": {
+                    "type": "string"
+                  },
+                  "isActive": {
+                    "type": "boolean"
+                  },
+                  "scheduleTimes": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "doseTime": {
+                          "type": "string",
+                          "format": "time"
+                        },
+                        "label": {
+                          "type": "string"
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "example": {
+                "startDate": "2026-12-21T00:00:00",
+                "endDate": "2027-02-20T00:00:00",
+                "isActive": true,
+                "scheduleTimes": [
+                  {
+                    "doseTime": "09:00:00",
+                    "label": "Night"
+                  },
+                  {
+                    "doseTime": "22:00:00",
+                    "label": "Night"
+                  }
+                ]
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "summary": "Delete Medicine Schedule",
+        "responses": {},
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ]
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "BearerAuth": {
+        "type": "http",
+        "scheme": "bearer"
+      }
+    }
+  }
+}

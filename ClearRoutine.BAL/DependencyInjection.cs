@@ -18,6 +18,8 @@ public static class DependencyInjection
         
         // JWT
         services.AddScoped<IJwtTokenService, JwtTokenService>();
+        
+        services.AddScoped<IMedicineService, MedicineService>();
 
         return services;
     }

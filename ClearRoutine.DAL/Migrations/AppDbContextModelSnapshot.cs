@@ -98,6 +98,60 @@ namespace ClearRoutine.DAL.Migrations
                     b.ToTable("Medicine");
                 });
 
+            modelBuilder.Entity("ClearRoutine.DAL.Entities.MedicineSchedule", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("char(36)");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<DateTime?>("EndDate")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<bool>("IsActive")
+                        .HasColumnType("tinyint(1)");
+
+                    b.Property<Guid>("MedicineId")
+                        .HasColumnType("char(36)");
+
+                    b.Property<DateTime>("StartDate")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<Guid>("UserId")
+                        .HasColumnType("char(36)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("MedicineId");
+
+                    b.ToTable("MedicineSchedules");
+                });
+
+            modelBuilder.Entity("ClearRoutine.DAL.Entities.ScheduleTime", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("char(36)");
+
+                    b.Property<TimeSpan>("DoseTime")
+                        .HasColumnType("time(6)");
+
+                    b.Property<string>("Label")
+                        .HasMaxLength(50)
+                        .HasColumnType("varchar(50)");
+
+                    b.Property<Guid>("ScheduleId")
+                        .HasColumnType("char(36)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ScheduleId");
+
+                    b.ToTable("ScheduleTimes");
+                });
+
             modelBuilder.Entity("ClearRoutine.DAL.Entities.Treatment", b =>
                 {
                     b.Property<Guid>("Id")
@@ -144,6 +198,28 @@ namespace ClearRoutine.DAL.Migrations
                     b.Navigation("User");
                 });
 
+            modelBuilder.Entity("ClearRoutine.DAL.Entities.MedicineSchedule", b =>
+                {
+                    b.HasOne("ClearRoutine.DAL.Entities.Medicine", "Medicine")
+                        .WithMany("MedicineSchedules")
+                        .HasForeignKey("MedicineId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Medicine");
+                });
+
+            modelBuilder.Entity("ClearRoutine.DAL.Entities.ScheduleTime", b =>
+                {
+                    b.HasOne("ClearRoutine.DAL.Entities.MedicineSchedule", "MedicineSchedule")
+                        .WithMany("ScheduleTimes")
+                        .HasForeignKey("ScheduleId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("MedicineSchedule");
+                });
+
             modelBuilder.Entity("ClearRoutine.DAL.Entities.Treatment", b =>
                 {
                     b.HasOne("ClearRoutine.DAL.Entities.ApplicationUser", "User")
@@ -153,6 +229,16 @@ namespace ClearRoutine.DAL.Migrations
                         .IsRequired();
 
                     b.Navigation("User");
+                });
+
+            modelBuilder.Entity("ClearRoutine.DAL.Entities.Medicine", b =>
+                {
+                    b.Navigation("MedicineSchedules");
+                });
+
+            modelBuilder.Entity("ClearRoutine.DAL.Entities.MedicineSchedule", b =>
+                {
+                    b.Navigation("ScheduleTimes");
                 });
 #pragma warning restore 612, 618
         }
